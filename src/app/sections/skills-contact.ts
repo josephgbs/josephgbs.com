@@ -7,7 +7,7 @@ import { CONTENT, Lang } from '../i18n/content';
   imports: [Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="skills" class="border-t border-line bg-band">
+    <section id="skills" class="inverse border-t border-line bg-band text-ink">
       <div class="container-page py-24 sm:py-32">
       <div appReveal>
         <p class="eyebrow"><span class="text-accent">04</span> / {{ t().eyebrow }}</p>
@@ -41,7 +41,7 @@ export class Skills {
   template: `
     <section id="contact" class="border-t border-line">
       <div class="container-page py-24 sm:py-32">
-      <div appReveal class="rounded-3xl border border-line bg-surface/80 px-6 py-14 backdrop-blur-sm sm:px-14 sm:py-20">
+      <div appReveal class="inverse rounded-3xl border border-line bg-surface/95 px-6 py-14 text-ink shadow-xl backdrop-blur-sm sm:px-14 sm:py-20">
         <p class="eyebrow"><span class="text-accent">05</span> / {{ t().eyebrow }}</p>
         <h2 class="mt-4 max-w-[16ch] text-[clamp(2.25rem,5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
           {{ t().title }}
@@ -66,9 +66,11 @@ export class Skills {
       </div>
     </section>
 
-    <footer class="container-page flex flex-wrap items-center justify-between gap-3 border-t border-line py-8 text-sm text-muted">
-      <span>© Joseph Garcia</span>
-      <span class="font-mono text-[12.5px]">{{ footer().built }}</span>
+    <footer class="inverse border-t border-line bg-bg text-sm text-muted">
+      <div class="container-page flex flex-wrap items-center justify-between gap-3 py-8">
+        <span>© Joseph Garcia</span>
+        <span class="font-mono text-[12.5px]">{{ footer().built }}</span>
+      </div>
     </footer>
   `,
 })

@@ -13,7 +13,7 @@ import { CONTENT, HOME_PATH, Lang } from '../i18n/content';
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2"
       >{{ t().skip }}</a
     >
-    <header class="sticky top-0 z-40 border-b border-line bg-[var(--header)] backdrop-blur-md">
+    <header class="inverse sticky top-0 z-40 border-b border-line bg-[var(--header)] text-ink backdrop-blur-md">
       <div class="container-page flex h-16 items-center justify-between gap-4">
         <a [href]="base() + '#top'" class="flex items-center gap-2.5 text-ink no-underline">
           <span
