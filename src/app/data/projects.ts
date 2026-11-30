@@ -39,7 +39,6 @@ export const PROJECTS: Project[] = [
     name: 'Lenspend',
     featured: true,
     url: 'https://lenspend.com',
-    repo: 'https://github.com/josephgbs/lenspend',
     tagline: { en: 'Focus your spending.', es: 'Enfocá tus gastos.' },
     description: {
       en: 'A personal finance PWA to track income and expenses, explore them through interactive charts and know how many months your savings cover.',

@@ -104,12 +104,12 @@ const en: Content = {
   },
   journey: {
     eyebrow: 'Journey',
-    title: 'It started with a game.',
-    body: 'What began as a way to change how a game worked turned into a career building software people rely on.',
+    title: 'It started as a passion.',
+    body: 'What began as curiosity about how games worked became a career building software that people rely on every day.',
     steps: [
       {
         title: 'Game plugins',
-        body: 'My first real code: Java plugins for Minecraft servers. Players were my first users, and my first bug reports.',
+        body: 'My first real code: Java plugins for game servers. Players were my first users, and my first bug reports.',
       },
       {
         title: 'Formal studies',
@@ -288,12 +288,12 @@ const es: Content = {
   },
   journey: {
     eyebrow: 'Trayectoria',
-    title: 'Todo empezó con un juego.',
-    body: 'Lo que comenzó como una forma de cambiar cómo funcionaba un juego se convirtió en una carrera creando software del que la gente depende.',
+    title: 'Empezó como una pasión.',
+    body: 'Lo que comenzó como curiosidad por cómo funcionaban los juegos se convirtió en una carrera creando software del que la gente depende cada día.',
     steps: [
       {
         title: 'Plugins para juegos',
-        body: 'Mi primer código real: plugins en Java para servidores de Minecraft. Los jugadores fueron mis primeros usuarios, y mis primeros reportes de bugs.',
+        body: 'Mi primer código real: plugins en Java para servidores de juegos. Los jugadores fueron mis primeros usuarios, y mis primeros reportes de bugs.',
       },
       {
         title: 'Estudios formales',
