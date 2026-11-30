@@ -108,12 +108,8 @@ const en: Content = {
     body: 'What began as a way to change how a game worked turned into a career building software people rely on.',
     steps: [
       {
-        title: 'Minecraft plugins',
+        title: 'Game plugins',
         body: 'My first real code: Java plugins for Minecraft servers. Players were my first users, and my first bug reports.',
-      },
-      {
-        title: 'Discord bots',
-        body: 'Bots for online communities, with commands, moderation tools and integrations with external APIs.',
       },
       {
         title: 'Formal studies',
@@ -296,12 +292,8 @@ const es: Content = {
     body: 'Lo que comenzó como una forma de cambiar cómo funcionaba un juego se convirtió en una carrera creando software del que la gente depende.',
     steps: [
       {
-        title: 'Plugins de Minecraft',
+        title: 'Plugins para juegos',
         body: 'Mi primer código real: plugins en Java para servidores de Minecraft. Los jugadores fueron mis primeros usuarios, y mis primeros reportes de bugs.',
-      },
-      {
-        title: 'Bots de Discord',
-        body: 'Bots para comunidades en línea, con comandos, herramientas de moderación e integraciones con APIs externas.',
       },
       {
         title: 'Estudios formales',

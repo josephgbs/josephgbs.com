@@ -5,18 +5,20 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Design tokens. Navy is the ink, green is a rare accent; ~90% of the screen stays neutral. */
+/* Light: a soft grey page so white cards and darker bands stand out; stronger borders and body text. */
 :root {
-  --bg: #f7f8fa;
+  --bg: #f1f3f6;
   --surface: #ffffff;
-  --border: #e4e7ec;
+  --band: #e6e9ee;
+  --border: #d5dae1;
   --text: #0b1220;
-  --muted: #5b6472;
+  --muted: #475061;
   --primary: #0f1b33;
   --primary-hover: #1a2847;
   --on-primary: #ffffff;
   --accent: #17694e;
-  --grid: rgb(11 18 32 / 0.05);
-  --header: rgb(247 248 250 / 0.72);
+  --grid: rgb(11 18 32 / 0.06);
+  --header: rgb(241 243 246 / 0.78);
   --glow-navy: rgb(30 58 120 / 0.1);
   --glow-green: rgb(23 105 78 / 0.08);
   color-scheme: light;
@@ -26,6 +28,7 @@
 :root.dark {
   --bg: #09090b;
   --surface: #121214;
+  --band: #0e0e10;
   --border: rgb(255 255 255 / 0.08);
   --text: #ededef;
   --muted: #8b8b93;
@@ -43,6 +46,7 @@
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-band: var(--band);
   --color-line: var(--border);
   --color-ink: var(--text);
   --color-muted: var(--muted);

@@ -7,7 +7,7 @@ import { CONTENT, Lang } from '../i18n/content';
   imports: [Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="skills" class="border-t border-line bg-surface/55">
+    <section id="skills" class="border-t border-line bg-band">
       <div class="container-page py-24 sm:py-32">
       <div appReveal>
         <p class="eyebrow"><span class="text-accent">04</span> / {{ t().eyebrow }}</p>
