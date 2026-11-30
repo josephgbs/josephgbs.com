@@ -16,12 +16,26 @@ import { CONTENT, Lang } from '../i18n/content';
         <p class="mt-5 max-w-[52ch] text-[17px] leading-relaxed text-muted">{{ t().body }}</p>
       </div>
 
-      @if (featured(); as p) {
-        <article class="mt-16" [attr.aria-labelledby]="'project-' + p.slug">
+      @for (p of projects; track p.slug; let first = $first) {
+        <article
+          [class]="first ? 'mt-16' : 'mt-24 border-t border-line pt-24'"
+          [attr.aria-labelledby]="'project-' + p.slug"
+        >
           <div appReveal class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p class="font-mono text-[12.5px] text-accent">{{ t().featured }}</p>
-              <h3 [id]="'project-' + p.slug" class="mt-3 text-4xl font-semibold tracking-[-0.03em]">{{ p.name }}</h3>
+              <p class="font-mono text-[12.5px] text-accent">{{ p.label[lang()] }}</p>
+              <div class="mt-3 flex flex-wrap items-center gap-3">
+                <h3 [id]="'project-' + p.slug" class="text-4xl font-semibold tracking-[-0.03em]">{{ p.name }}</h3>
+                @if (p.status) {
+                  <span class="inline-flex h-7 items-center gap-2 rounded-full border border-line bg-surface px-3 font-mono text-[12px] text-ink">
+                    <span class="relative flex size-1.5">
+                      <span class="absolute inline-flex size-full animate-ping rounded-full bg-amber-500 opacity-60 motion-reduce:hidden"></span>
+                      <span class="relative inline-flex size-1.5 rounded-full bg-amber-500"></span>
+                    </span>
+                    {{ p.status[lang()] }}
+                  </span>
+                }
+              </div>
               <p class="mt-2 text-lg text-muted">{{ p.tagline[lang()] }}</p>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -110,7 +124,7 @@ import { CONTENT, Lang } from '../i18n/content';
                 </ul>
               </div>
               <div>
-                <h4 class="eyebrow">{{ t().stack }}</h4>
+                <h4 class="eyebrow">{{ p.status ? t().plannedStack : t().stack }}</h4>
                 <div class="mt-4 flex flex-wrap gap-2">
                   @for (s of p.stack; track s) {
                     <span class="tag">{{ s }}</span>
@@ -118,19 +132,6 @@ import { CONTENT, Lang } from '../i18n/content';
                 </div>
               </div>
             </div>
-          </div>
-        </article>
-      }
-
-      @for (p of others(); track p.slug) {
-        <article appReveal class="mt-10 rounded-2xl border border-line bg-surface p-8">
-          <h3 class="text-2xl font-semibold tracking-tight">{{ p.name }}</h3>
-          <p class="mt-1 text-muted">{{ p.tagline[lang()] }}</p>
-          <p class="mt-4 leading-relaxed">{{ p.description[lang()] }}</p>
-          <div class="mt-6 flex flex-wrap gap-2">
-            @for (s of p.stack; track s) {
-              <span class="tag">{{ s }}</span>
-            }
           </div>
         </article>
       }
@@ -185,8 +186,6 @@ export class Projects {
   readonly lang = input.required<Lang>();
   protected readonly t = computed(() => CONTENT[this.lang()].projects);
   protected readonly projects = PROJECTS;
-  protected readonly featured = signal(PROJECTS.find((p) => p.featured) ?? null);
-  protected readonly others = signal(PROJECTS.filter((p) => p !== this.featured()));
 
   private readonly gallery = viewChild.required<ElementRef<HTMLDialogElement>>('gallery');
   protected readonly galleryProject = signal<Project | null>(null);

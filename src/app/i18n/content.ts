@@ -51,6 +51,7 @@ export interface Content {
     screenshots: string;
     features: string;
     stack: string;
+    plannedStack: string;
     galleryTitle: string;
     close: string;
     previous: string;
@@ -226,6 +227,7 @@ const en: Content = {
     screenshots: 'View screenshots',
     features: 'Highlights',
     stack: 'Built with',
+    plannedStack: 'Planned stack',
     galleryTitle: 'Screenshots',
     close: 'Close',
     previous: 'Previous screenshot',
@@ -410,6 +412,7 @@ const es: Content = {
     screenshots: 'Ver capturas',
     features: 'Destacados',
     stack: 'Construido con',
+    plannedStack: 'Stack planeado',
     galleryTitle: 'Capturas',
     close: 'Cerrar',
     previous: 'Captura anterior',
