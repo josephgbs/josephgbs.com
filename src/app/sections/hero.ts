@@ -11,12 +11,15 @@ import { CONTENT, Lang } from '../i18n/content';
       <!-- Faint grid texture, drifting slower than the page. -->
       <div
         aria-hidden="true"
-        [appParallax]="-0.15"
-        [max]="60"
+        [appParallax]="0.45"
+        [max]="320"
+        mode="scroll"
         class="pointer-events-none absolute inset-x-0 -top-24 h-[760px] bg-[linear-gradient(var(--grid)_1px,transparent_1px),linear-gradient(90deg,var(--grid)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_30%,#000_35%,transparent_75%)]"
       ></div>
 
       <div class="container-page relative pb-28 pt-24 sm:pb-36 sm:pt-32">
+        <!-- The headline drifts down slower than the page and fades as it leaves. -->
+        <div [appParallax]="0.15" [max]="110" mode="scroll" [fade]="700">
         <div appReveal>
           <p class="flex items-center gap-2.5 font-mono text-[13px] text-muted">
             <span class="relative flex size-2">
@@ -41,6 +44,7 @@ import { CONTENT, Lang } from '../i18n/content';
             </a>
             <a class="btn btn-ghost" [href]="base() + '#contact'">{{ t().secondary }}</a>
           </div>
+        </div>
         </div>
 
         <div appReveal class="mt-20 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-6 font-mono text-[13px] text-muted">

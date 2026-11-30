@@ -283,8 +283,8 @@ const es: Content = {
   hero: {
     status: 'Disponible para trabajo remoto',
     intro: 'Joseph Garcia · Desarrollador full-stack · Costa Rica',
-    titleStrong: 'Construyo apps web y móviles',
-    titleSoft: 'rápidas y bien diseñadas.',
+    titleStrong: 'Construyo apps rápidas',
+    titleSoft: 'con arquitectura sólida, para web y móvil.',
     body: 'Desde front ends en Angular hasta APIs en .NET y Go. Me importan la arquitectura limpia, el rendimiento real y las interfaces que la gente disfruta usar.',
     primary: 'Ver mi trabajo',
     secondary: 'Contactarme',

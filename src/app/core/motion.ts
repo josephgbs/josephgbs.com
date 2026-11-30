@@ -3,13 +3,16 @@ import { DestroyRef, Directive, ElementRef, afterNextRender, inject, input } fro
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
- * Subtle scroll parallax: moves the element by `speed` × its distance from the viewport centre,
- * capped at `max` px. Transform only, one rAF per frame, browser only, off with reduced motion.
+ * Scroll parallax. `center` mode moves the element by `speed` × its distance from the viewport centre;
+ * `scroll` mode (for the hero) moves it by `speed` × page scroll and can fade it out over `fade` px.
+ * Capped at `max` px. Transform/opacity only, one rAF per frame, browser only, off with reduced motion.
  */
 @Directive({ selector: '[appParallax]' })
 export class Parallax {
   readonly speed = input(0.08, { alias: 'appParallax' });
   readonly max = input(40);
+  readonly mode = input<'center' | 'scroll'>('center');
+  readonly fade = input(0);
 
   constructor() {
     const el = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -22,10 +25,15 @@ export class Parallax {
         frame = 0;
         const rect = el.getBoundingClientRect();
         if (rect.bottom < -200 || rect.top > window.innerHeight + 200) return;
-        const fromCentre = rect.top + rect.height / 2 - window.innerHeight / 2;
         const limit = this.max();
-        const y = Math.max(-limit, Math.min(limit, -fromCentre * this.speed()));
+        const raw =
+          this.mode() === 'scroll'
+            ? window.scrollY * this.speed()
+            : -(rect.top + rect.height / 2 - window.innerHeight / 2) * this.speed();
+        const y = Math.max(-limit, Math.min(limit, raw));
         el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+        const fade = this.fade();
+        if (fade > 0) el.style.opacity = Math.max(0, 1 - window.scrollY / fade).toFixed(3);
       };
       const schedule = () => {
         if (!frame) frame = requestAnimationFrame(update);

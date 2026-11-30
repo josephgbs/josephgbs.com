@@ -40,7 +40,7 @@ import { CONTENT, Lang } from '../i18n/content';
 
           <!-- Desktop + phone composition; both drift at different speeds for a little depth. -->
           <div class="relative mt-10 pb-10 sm:pb-16 sm:pr-16">
-            <div [appParallax]="0.03" [max]="16">
+            <div [appParallax]="0.06" [max]="28">
               <button
                 type="button"
                 class="frame block w-full cursor-zoom-in p-0 text-left"
@@ -73,7 +73,7 @@ import { CONTENT, Lang } from '../i18n/content';
               </button>
             </div>
             @if (p.cover.mobile; as m) {
-              <div class="absolute bottom-0 right-0 w-[24%] max-w-[230px] sm:w-[22%]" [appParallax]="-0.08" [max]="36">
+              <div class="absolute bottom-0 right-0 w-[24%] max-w-[230px] sm:w-[22%]" [appParallax]="-0.18" [max]="72">
                 <div class="frame rounded-[22px] p-1.5 sm:rounded-[28px] sm:p-2">
                   <img class="block h-auto w-full rounded-[16px] dark:hidden sm:rounded-[20px]" [src]="m.light" [width]="m.width" [height]="m.height" [alt]="m.alt[lang()]" loading="lazy" />
                   <img class="hidden h-auto w-full rounded-[16px] dark:block sm:rounded-[20px]" [src]="m.dark" [width]="m.width" [height]="m.height" [alt]="m.alt[lang()]" loading="lazy" />
