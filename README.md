@@ -16,11 +16,8 @@ npm test         # Vitest
 npm run build    # static site in dist/josephgbs/browser
 ```
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers static assets)
 
-1. Push this repo to GitHub.
-2. Cloudflare dashboard → Workers & Pages → Create → Pages → connect the repo.
-3. Build command `npm run build`, output directory `dist/josephgbs/browser`, env var `NODE_VERSION=24`.
-4. Custom domains → add `josephgbs.com` (and `www`, redirected to the apex).
+Workers Builds is connected to this repo: every push to `main` runs `npm run build` and `npx wrangler deploy`, which serves `dist/josephgbs/browser` as configured in `wrangler.jsonc`. Node version comes from `.nvmrc`.
 
-`public/_headers` sets caching and security headers.
+`public/_headers` sets caching and security headers. Regenerate the social images with `bash tools/og/render.sh`.
