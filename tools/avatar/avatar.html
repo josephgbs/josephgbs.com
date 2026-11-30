@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Profile avatar (800×800). ?v=dark | light | navy. Render with tools/avatar/render.sh. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Geist Mono'; src: url('../../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+  html, body { margin: 0; }
+  .a { position: relative; width: 800px; height: 800px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; }
+  .dark { background: #09090b; color: #ededef; --line: rgb(255 255 255 / 0.07); --dev: rgb(255 255 255 / 0.16); }
+  .light { background: #f1f3f6; color: #0b1220; --line: rgb(11 18 32 / 0.07); --dev: rgb(11 18 32 / 0.16); }
+  .navy { background: #0f1b33; color: #ffffff; --line: rgb(255 255 255 / 0.07); --dev: rgb(255 255 255 / 0.18); }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 50px 50px; -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 25%, transparent 70%); }
+  .dev { position: absolute; color: var(--dev); }
+  .mark { position: relative; font-size: 300px; font-weight: 600; letter-spacing: -0.06em; line-height: 1; }
+  .bracket { position: absolute; font-size: 120px; font-weight: 400; opacity: 0.28; top: 50%; transform: translateY(-58%); }
+  .dot { position: absolute; width: 46px; height: 46px; border-radius: 50%; background: #6dbf9a; right: 188px; top: 222px; box-shadow: 0 0 0 16px rgb(109 191 154 / 0.14); }
+</style>
+</head>
+<body>
+<div id="a" class="a dark">
+  <div class="grid"></div>
+  <!-- small line-art monitor + phone, bottom corners (kept inside the circular crop) -->
+  <svg class="dev" style="left:140px; bottom:120px" width="150" height="118" viewBox="0 0 150 118" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="2" width="146" height="92" rx="8"/><path d="M60 94l-4 20h38l-4-20M50 115h50M2 18h146"/><path d="M30 80v-18M48 80v-30M66 80v-22M84 80v-40M102 80v-26M120 80v-46" stroke-width="7"/>
+  </svg>
+  <svg class="dev" style="right:150px; bottom:110px" width="62" height="120" viewBox="0 0 62 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="2" width="58" height="116" rx="12"/><rect x="14" y="18" width="34" height="18" rx="4"/><path d="M18 92v-16M28 92v-28M38 92v-20M46 92v-34" stroke-width="5"/>
+  </svg>
+  <span class="bracket" style="left:115px">&lt;</span>
+  <span class="bracket" style="right:115px">&gt;</span>
+  <span class="mark">jg</span>
+  <span class="dot"></span>
+</div>
+<script>
+  const v = new URLSearchParams(location.search).get('v') || 'dark';
+  document.getElementById('a').className = 'a ' + v;
+</script>
+</body>
+</html>
