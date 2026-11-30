@@ -78,6 +78,9 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    /* A thin, low-contrast page scrollbar, so its track doesn't read as a gap beside dark sections. */
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) var(--bg);
   }
   body {
     margin: 0;
