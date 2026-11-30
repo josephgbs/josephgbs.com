@@ -41,7 +41,7 @@ interface Glyph {
     <!-- Code glyphs -->
     @for (g of glyphs; track $index) {
       <span
-        class="absolute select-none font-mono font-medium leading-none text-ink opacity-[0.07] dark:opacity-[0.1]"
+        class="absolute select-none font-mono font-medium leading-none text-ink opacity-[0.07] dark:opacity-[0.06]"
         [class]="g.hideOnMobile ? 'hidden md:block' : ''"
         [style.left.%]="g.x"
         [style.top.%]="g.y"
