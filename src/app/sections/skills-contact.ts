@@ -7,9 +7,10 @@ import { CONTENT, Lang } from '../i18n/content';
   imports: [Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="skills" class="container-page py-24 sm:py-32">
+    <section id="skills" class="border-t border-line bg-surface/55">
+      <div class="container-page py-24 sm:py-32">
       <div appReveal>
-        <p class="eyebrow">{{ t().eyebrow }}</p>
+        <p class="eyebrow"><span class="text-accent">04</span> / {{ t().eyebrow }}</p>
         <h2 class="section-title mt-4">{{ t().title }}</h2>
       </div>
       <dl appReveal class="mt-12 border-b border-line">
@@ -24,6 +25,7 @@ import { CONTENT, Lang } from '../i18n/content';
           </div>
         }
       </dl>
+      </div>
     </section>
   `,
 })
@@ -37,9 +39,10 @@ export class Skills {
   imports: [Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="contact" class="container-page py-24 sm:py-32">
-      <div appReveal class="rounded-3xl border border-line bg-surface px-6 py-14 sm:px-14 sm:py-20">
-        <p class="eyebrow">{{ t().eyebrow }}</p>
+    <section id="contact" class="border-t border-line">
+      <div class="container-page py-24 sm:py-32">
+      <div appReveal class="rounded-3xl border border-line bg-surface/80 px-6 py-14 backdrop-blur-sm sm:px-14 sm:py-20">
+        <p class="eyebrow"><span class="text-accent">05</span> / {{ t().eyebrow }}</p>
         <h2 class="mt-4 max-w-[16ch] text-[clamp(2.25rem,5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
           {{ t().title }}
         </h2>
@@ -59,6 +62,7 @@ export class Skills {
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/joseph-garcia-barrantes" target="_blank" rel="noopener me">LinkedIn</a>
           <a class="btn btn-ghost" href="https://github.com/josephgbs" target="_blank" rel="noopener me">GitHub</a>
         </div>
+      </div>
       </div>
     </section>
 

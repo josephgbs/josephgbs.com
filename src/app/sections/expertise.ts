@@ -7,9 +7,10 @@ import { CONTENT, Lang } from '../i18n/content';
   imports: [Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="work" class="container-page py-24 sm:py-32">
+    <section id="work" class="border-t border-line bg-surface/55">
+      <div class="container-page py-24 sm:py-32">
       <div appReveal>
-        <p class="eyebrow">{{ t().eyebrow }}</p>
+        <p class="eyebrow"><span class="text-accent">02</span> / {{ t().eyebrow }}</p>
         <h2 class="section-title mt-4">{{ t().title }}</h2>
         <p class="mt-5 max-w-[52ch] text-[17px] leading-relaxed text-muted">{{ t().body }}</p>
       </div>
@@ -31,7 +32,7 @@ import { CONTENT, Lang } from '../i18n/content';
               [attr.aria-selected]="i === selected()"
               [attr.aria-controls]="'panel-' + area.id"
               [tabIndex]="i === selected() ? 0 : -1"
-              class="group flex h-11 shrink-0 items-center gap-3 rounded-lg px-3.5 text-left text-[15px] text-muted transition-colors hover:text-ink aria-selected:bg-surface aria-selected:text-ink aria-selected:ring-1 aria-selected:ring-line"
+              class="group flex h-11 shrink-0 items-center gap-3 rounded-lg px-3.5 text-left text-[15px] text-muted transition-colors hover:text-ink aria-selected:bg-bg aria-selected:text-ink aria-selected:ring-1 aria-selected:ring-line"
               (click)="selected.set(i)"
             >
               <span
@@ -49,7 +50,7 @@ import { CONTENT, Lang } from '../i18n/content';
           [id]="'panel-' + area.id"
           [attr.aria-labelledby]="'tab-' + area.id"
           tabindex="0"
-          class="rounded-2xl border border-line bg-surface p-7 sm:p-10"
+          class="rounded-2xl border border-line bg-bg p-7 sm:p-10"
         >
           <div class="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
             <div class="max-w-[52ch]">
@@ -79,6 +80,7 @@ import { CONTENT, Lang } from '../i18n/content';
             }
           </div>
         </div>
+      </div>
       </div>
     </section>
   `,

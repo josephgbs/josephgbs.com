@@ -33,13 +33,18 @@ import { CONTENT, HOME_PATH, Lang } from '../i18n/content';
         </nav>
 
         <div class="flex items-center gap-1">
-          <a
-            [routerLink]="otherPath()"
-            [attr.hreflang]="otherLang()"
-            [attr.aria-label]="t().switchLang"
-            class="icon-btn font-mono text-[13px] font-medium uppercase"
-            >{{ otherLang() }}</a
-          >
+          <div class="mr-1 flex items-center rounded-lg border border-line p-0.5 font-mono text-[12px]" role="group" aria-label="Language">
+            @for (l of langs; track l.code) {
+              <a
+                [routerLink]="l.path"
+                [attr.hreflang]="l.code"
+                [attr.lang]="l.code"
+                [attr.aria-current]="l.code === lang() ? 'page' : null"
+                class="inline-flex h-8 min-w-9 items-center justify-center rounded-md px-2 font-medium text-muted transition-colors hover:text-ink aria-[current=page]:bg-surface aria-[current=page]:text-ink aria-[current=page]:shadow-sm"
+                >{{ l.label }}</a
+              >
+            }
+          </div>
           <button
             type="button"
             class="icon-btn"
@@ -102,8 +107,11 @@ export class SiteHeader {
 
   protected readonly t = computed(() => CONTENT[this.lang()].nav);
   protected readonly base = computed(() => (this.lang() === 'en' ? '/' : '/es'));
-  protected readonly otherLang = computed<Lang>(() => (this.lang() === 'en' ? 'es' : 'en'));
-  protected readonly otherPath = computed(() => HOME_PATH[this.otherLang()]);
+  /** English first: it is the site's default language. */
+  protected readonly langs = [
+    { code: 'en', label: 'EN', path: HOME_PATH.en },
+    { code: 'es', label: 'ES', path: HOME_PATH.es },
+  ] as const;
   protected readonly links = computed(() => {
     const t = this.t();
     return [

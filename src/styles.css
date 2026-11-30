@@ -17,6 +17,8 @@
   --accent: #17694e;
   --grid: rgb(11 18 32 / 0.05);
   --header: rgb(247 248 250 / 0.72);
+  --glow-navy: rgb(30 58 120 / 0.1);
+  --glow-green: rgb(23 105 78 / 0.08);
   color-scheme: light;
 }
 
@@ -32,6 +34,8 @@
   --accent: #5db894;
   --grid: rgb(255 255 255 / 0.035);
   --header: rgb(10 13 20 / 0.7);
+  --glow-navy: rgb(38 70 150 / 0.3);
+  --glow-green: rgb(93 184 148 / 0.11);
   color-scheme: dark;
 }
 

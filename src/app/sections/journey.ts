@@ -7,10 +7,10 @@ import { CONTENT, Lang } from '../i18n/content';
   imports: [Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="journey" class="container-page py-24 sm:py-32">
-      <div class="grid gap-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-16">
+    <section id="journey" class="border-t border-line">
+      <div class="container-page grid gap-12 py-24 sm:py-32 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-16">
         <div appReveal class="md:sticky md:top-28 md:self-start">
-          <p class="eyebrow">{{ t().eyebrow }}</p>
+          <p class="eyebrow"><span class="text-accent">01</span> / {{ t().eyebrow }}</p>
           <h2 class="section-title mt-4">{{ t().title }}</h2>
           <p class="mt-5 max-w-[42ch] text-[17px] leading-relaxed text-muted">{{ t().body }}</p>
         </div>

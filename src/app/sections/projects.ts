@@ -8,9 +8,10 @@ import { CONTENT, Lang } from '../i18n/content';
   imports: [Parallax, Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section id="projects" class="container-page py-24 sm:py-32">
+    <section id="projects" class="border-t border-line">
+      <div class="container-page py-24 sm:py-32">
       <div appReveal>
-        <p class="eyebrow">{{ t().eyebrow }}</p>
+        <p class="eyebrow"><span class="text-accent">03</span> / {{ t().eyebrow }}</p>
         <h2 class="section-title mt-4">{{ t().title }}</h2>
         <p class="mt-5 max-w-[52ch] text-[17px] leading-relaxed text-muted">{{ t().body }}</p>
       </div>
@@ -145,6 +146,7 @@ import { CONTENT, Lang } from '../i18n/content';
           </div>
         </div>
       }
+      </div>
     </section>
 
     <dialog

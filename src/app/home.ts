@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, afterNextRender, inject, in
 import { SeoService } from './core/seo.service';
 import { ThemeService } from './core/theme.service';
 import { Lang } from './i18n/content';
+import { Backdrop } from './sections/backdrop';
 import { Expertise } from './sections/expertise';
 import { Hero } from './sections/hero';
 import { Journey } from './sections/journey';
@@ -11,11 +12,12 @@ import { Contact, Skills } from './sections/skills-contact';
 
 @Component({
   selector: 'app-home',
-  imports: [SiteHeader, Hero, Journey, Expertise, Projects, Skills, Contact],
+  imports: [SiteHeader, Backdrop, Hero, Journey, Expertise, Projects, Skills, Contact],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-site-header [lang]="lang()" />
-    <main id="main">
+    <main id="main" class="relative isolate">
+      <app-backdrop />
       <app-hero [lang]="lang()" />
       <app-journey [lang]="lang()" />
       <app-expertise [lang]="lang()" />
