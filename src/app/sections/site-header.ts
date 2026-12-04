@@ -40,6 +40,7 @@ import { CONTENT, HOME_PATH, Lang } from '../i18n/content';
                 [attr.hreflang]="l.code"
                 [attr.lang]="l.code"
                 [attr.aria-current]="l.code === lang() ? 'page' : null"
+                (click)="rememberLang(l.code)"
                 class="inline-flex h-8 min-w-9 items-center justify-center rounded-md px-2 font-medium text-muted transition-colors hover:text-ink aria-[current=page]:bg-surface aria-[current=page]:text-ink aria-[current=page]:shadow-sm"
                 >{{ l.label }}</a
               >
@@ -115,12 +116,20 @@ export class SiteHeader {
   protected readonly links = computed(() => {
     const t = this.t();
     return [
-      { id: 'journey', label: t.journey },
       { id: 'work', label: t.work },
       { id: 'projects', label: t.projects },
       { id: 'contact', label: t.contact },
     ];
   });
+
+  /** An explicit choice beats browser-language detection on later visits (see the inline script in index.html). */
+  protected rememberLang(code: Lang): void {
+    try {
+      localStorage.setItem('lang', code);
+    } catch {
+      // Storage blocked: detection simply runs again next visit.
+    }
+  }
 
   /** Clicking the dimmed backdrop (the dialog element itself, outside its content) closes the menu. */
   protected onBackdrop(event: MouseEvent): void {

@@ -11,7 +11,7 @@ import { CONTENT, Lang } from '../i18n/content';
     <section id="projects" class="border-t border-line">
       <div class="container-page py-24 sm:py-32">
       <div appReveal>
-        <p class="eyebrow"><span class="text-accent">03</span> / {{ t().eyebrow }}</p>
+        <p class="eyebrow"><span class="text-accent">02</span> / {{ t().eyebrow }}</p>
         <h2 class="section-title mt-4">{{ t().title }}</h2>
         <p class="mt-5 max-w-[52ch] text-[17px] leading-relaxed text-muted">{{ t().body }}</p>
       </div>
@@ -150,34 +150,77 @@ import { CONTENT, Lang } from '../i18n/content';
       </div>
     </section>
 
+    <!-- Full-screen lightbox: big side arrows (desktop), big bottom controls (phone), swipe, keyboard and thumbnails. -->
     <dialog
       #gallery
-      class="m-auto w-[min(1200px,94vw)] max-w-none rounded-2xl border border-line bg-surface p-0 text-ink backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+      class="m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-black/92 p-0 text-white backdrop:bg-black/60 backdrop:backdrop-blur-sm"
       [attr.aria-label]="t().galleryTitle"
-      (click)="onBackdrop($event)"
       (keydown)="onGalleryKey($event)"
       (close)="galleryProject.set(null)"
     >
       @if (current(); as shot) {
-        <div class="flex items-center justify-between gap-4 border-b border-line px-4 py-3 sm:px-5">
-          <p class="min-w-0 truncate text-sm">
-            <span class="font-mono text-muted">{{ index() + 1 }} {{ t().of }} {{ shots().length }}</span>
-            <span class="ml-3">{{ shot.alt[lang()] }}</span>
-          </p>
-          <div class="flex shrink-0 items-center gap-1">
-            <button type="button" class="icon-btn" [attr.aria-label]="t().previous" (click)="step(-1)">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
-            </button>
-            <button type="button" class="icon-btn" [attr.aria-label]="t().next" (click)="step(1)">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-            </button>
-            <button type="button" class="icon-btn" [attr.aria-label]="t().close" (click)="gallery.close()">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        <div class="flex h-full flex-col">
+          <div class="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
+            <p class="min-w-0 text-sm">
+              <span class="font-mono text-white/60">{{ index() + 1 }} / {{ shots().length }}</span>
+              <span class="ml-3 hidden text-white/90 sm:inline">{{ shot.alt[lang()] }}</span>
+            </p>
+            <button type="button" class="lightbox-btn size-11" [attr.aria-label]="t().close" (click)="gallery.close()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </button>
           </div>
+
+          <div
+            class="relative flex min-h-0 flex-1 items-center justify-center px-3 sm:px-24"
+            (click)="onStageClick($event)"
+            (touchstart)="onTouchStart($event)"
+            (touchend)="onTouchEnd($event)"
+          >
+            <img class="max-h-full max-w-full rounded-lg object-contain shadow-2xl dark:hidden" [src]="shot.light" [width]="shot.width" [height]="shot.height" [alt]="shot.alt[lang()]" />
+            <img class="hidden max-h-full max-w-full rounded-lg object-contain shadow-2xl dark:block" [src]="shot.dark" [width]="shot.width" [height]="shot.height" [alt]="shot.alt[lang()]" />
+
+            <button type="button" class="lightbox-btn absolute left-5 top-1/2 hidden size-14 -translate-y-1/2 sm:inline-flex" [attr.aria-label]="t().previous" (click)="step(-1)">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+            </button>
+            <button type="button" class="lightbox-btn absolute right-5 top-1/2 hidden size-14 -translate-y-1/2 sm:inline-flex" [attr.aria-label]="t().next" (click)="step(1)">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </button>
+          </div>
+
+          <p class="px-5 pt-3 text-center text-sm text-white/90 sm:hidden">{{ shot.alt[lang()] }}</p>
+
+          <!-- Phone: large prev / next with the dots between them. -->
+          <div class="flex items-center justify-between gap-4 px-4 pb-[max(16px,env(safe-area-inset-bottom))] pt-3 sm:hidden">
+            <button type="button" class="lightbox-btn size-14" [attr.aria-label]="t().previous" (click)="step(-1)">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+            </button>
+            <div class="flex flex-wrap justify-center gap-1.5" aria-hidden="true">
+              @for (s of shots(); track $index) {
+                <span class="h-1.5 rounded-full transition-all" [class]="$index === index() ? 'w-5 bg-white' : 'w-1.5 bg-white/35'"></span>
+              }
+            </div>
+            <button type="button" class="lightbox-btn size-14" [attr.aria-label]="t().next" (click)="step(1)">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </button>
+          </div>
+
+          <!-- Tablet/desktop: thumbnails. -->
+          <div class="hidden justify-center gap-2 overflow-x-auto px-6 pb-5 pt-4 sm:flex">
+            @for (s of shots(); track $index) {
+              <button
+                type="button"
+                class="h-14 w-[90px] shrink-0 cursor-pointer overflow-hidden rounded-md p-0 ring-offset-2 ring-offset-black transition-opacity"
+                [class]="$index === index() ? 'opacity-100 ring-2 ring-white' : 'opacity-45 hover:opacity-80'"
+                [attr.aria-label]="s.alt[lang()]"
+                [attr.aria-current]="$index === index() ? 'true' : null"
+                (click)="index.set($index)"
+              >
+                <img class="size-full object-cover object-top dark:hidden" [src]="s.light" alt="" loading="lazy" />
+                <img class="hidden size-full object-cover object-top dark:block" [src]="s.dark" alt="" loading="lazy" />
+              </button>
+            }
+          </div>
         </div>
-        <img class="block h-auto max-h-[80vh] w-full object-contain dark:hidden" [src]="shot.light" [width]="shot.width" [height]="shot.height" [alt]="shot.alt[lang()]" />
-        <img class="hidden h-auto max-h-[80vh] w-full object-contain dark:block" [src]="shot.dark" [width]="shot.width" [height]="shot.height" [alt]="shot.alt[lang()]" />
       }
     </dialog>
   `,
@@ -218,7 +261,23 @@ export class Projects {
     else if (event.key === 'ArrowLeft') this.step(-1);
   }
 
-  protected onBackdrop(event: MouseEvent): void {
-    if (event.target === this.gallery().nativeElement) this.gallery().nativeElement.close();
+  /** Clicking the empty area around the image closes the lightbox. */
+  protected onStageClick(event: MouseEvent): void {
+    if (event.target === event.currentTarget) this.gallery().nativeElement.close();
+  }
+
+  private touchX: number | null = null;
+
+  protected onTouchStart(event: TouchEvent): void {
+    this.touchX = event.touches[0]?.clientX ?? null;
+  }
+
+  /** Horizontal swipe of 50px or more changes the screenshot. */
+  protected onTouchEnd(event: TouchEvent): void {
+    const end = event.changedTouches[0]?.clientX;
+    if (this.touchX === null || end === undefined) return;
+    const dx = end - this.touchX;
+    this.touchX = null;
+    if (Math.abs(dx) >= 50) this.step(dx < 0 ? 1 : -1);
   }
 }

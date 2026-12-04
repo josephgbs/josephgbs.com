@@ -124,8 +124,8 @@ export const PROJECTS: Project[] = [
       es: 'Inventario, facturación y punto de venta para pequeños negocios en Costa Rica.',
     },
     description: {
-      en: 'A multi-tenant SaaS for hardware stores and small retailers: point of sale, quotes, cash register, inventory with a full movement ledger, purchasing, delivery tracking and electronic invoicing with Costa Rica’s tax authority. Each company turns on only the modules it needs. Mockups and the technical plan are done; implementation is starting.',
-      es: 'Un SaaS multiempresa para ferreterías y pequeños comercios: punto de venta, proformas, caja, inventario con kardex completo, compras, seguimiento de entregas y facturación electrónica con Hacienda. Cada empresa activa solo los módulos que necesita. Los mockups y el plan técnico están listos; la implementación está empezando.',
+      en: 'A multi-tenant SaaS for hardware stores and small retailers: point of sale, quotes, cash register, inventory with a full movement ledger, purchasing, delivery tracking and electronic invoicing with Costa Rica’s tax authority. Each company turns on only the modules it needs.',
+      es: 'Un SaaS multiempresa para ferreterías y pequeños comercios: punto de venta, proformas, caja, inventario con kardex completo, compras, seguimiento de entregas y facturación electrónica con Hacienda. Cada empresa activa solo los módulos que necesita.',
     },
     features: {
       en: [
@@ -143,25 +143,25 @@ export const PROJECTS: Project[] = [
     },
     stack: ['.NET 10', 'ASP.NET Core', 'Angular 21', 'Nx', 'PostgreSQL', 'EF Core', 'Dapper', 'Keycloak', '.NET Aspire', 'Docker', 'GitHub Actions'],
     cover: {
-      desktop: ordoShot('02-punto-de-venta', {
+      desktop: ordoShot('02-point-of-sale', {
         en: 'Ordo point of sale: product search with live stock and the sale summary',
         es: 'Punto de venta de Ordo: búsqueda de productos con existencias y resumen de la venta',
       }),
     },
     gallery: [
-      ordoShot('03-proforma', { en: 'Branded quote, sent by WhatsApp', es: 'Proforma con marca, enviada por WhatsApp' }),
-      ordoShot('04-caja', { en: 'Cash register: split payments and shift close', es: 'Caja: pagos mixtos y cierre de turno' }),
-      ordoShot('05-producto-inventario', {
+      ordoShot('03-quote', { en: 'Branded quote, sent by WhatsApp', es: 'Proforma con marca, enviada por WhatsApp' }),
+      ordoShot('04-cash-register', { en: 'Cash register: split payments and shift close', es: 'Caja: pagos mixtos y cierre de turno' }),
+      ordoShot('05-product-inventory', {
         en: 'Product sheet with tax data, margin and movement ledger',
         es: 'Ficha de producto con datos fiscales, margen y kardex',
       }),
-      ordoShot('07-toma-fisica-tablet', {
+      ordoShot('07-stock-count-tablet', {
         en: 'Stock count on a tablet using the camera',
         es: 'Toma física en tablet usando la cámara',
       }),
-      ordoShot('08-app-chofer', { en: 'Driver app: deliveries and proof of delivery', es: 'App del chofer: entregas y comprobante' }),
-      ordoShot('09-reportes', { en: 'Daily dashboard', es: 'Tablero del día' }),
-      ordoShot('10-modulos-factura-electronica', {
+      ordoShot('08-driver-app', { en: 'Driver app: deliveries and proof of delivery', es: 'App del chofer: entregas y comprobante' }),
+      ordoShot('09-reports', { en: 'Daily dashboard', es: 'Tablero del día' }),
+      ordoShot('10-modules-e-invoicing', {
         en: 'Per-company modules and the e-invoice flow',
         es: 'Módulos por empresa y flujo de factura electrónica',
       }),

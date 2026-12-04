@@ -10,7 +10,7 @@ import { CONTENT, Lang } from '../i18n/content';
     <section id="skills" class="inverse border-t border-line bg-band text-ink">
       <div class="container-page py-24 sm:py-32">
       <div appReveal>
-        <p class="eyebrow"><span class="text-accent">04</span> / {{ t().eyebrow }}</p>
+        <p class="eyebrow"><span class="text-accent">03</span> / {{ t().eyebrow }}</p>
         <h2 class="section-title mt-4">{{ t().title }}</h2>
       </div>
       <dl appReveal class="mt-12 border-b border-line">
@@ -42,7 +42,7 @@ export class Skills {
     <section id="contact" class="border-t border-line">
       <div class="container-page py-24 sm:py-32">
       <div appReveal class="inverse rounded-3xl border border-line bg-surface/95 px-6 py-14 text-ink shadow-xl backdrop-blur-sm sm:px-14 sm:py-20">
-        <p class="eyebrow"><span class="text-accent">05</span> / {{ t().eyebrow }}</p>
+        <p class="eyebrow"><span class="text-accent">04</span> / {{ t().eyebrow }}</p>
         <h2 class="mt-4 max-w-[16ch] text-[clamp(2.25rem,5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
           {{ t().title }}
         </h2>

@@ -21,15 +21,7 @@ import { CONTENT, Lang } from '../i18n/content';
         <!-- The headline drifts down slower than the page and fades as it leaves. -->
         <div [appParallax]="0.15" [max]="110" mode="scroll" [fade]="700">
         <div appReveal>
-          <p class="flex items-center gap-2.5 font-mono text-[13px] text-muted">
-            <span class="relative flex size-2">
-              <span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-40 motion-reduce:hidden"></span>
-              <span class="relative inline-flex size-2 rounded-full bg-accent"></span>
-            </span>
-            {{ t().status }}
-          </p>
-
-          <h1 class="mt-8 max-w-[15ch] text-[clamp(2.75rem,7vw,5rem)] font-semibold leading-[1.02] tracking-[-0.035em] sm:max-w-[18ch]">
+          <h1 class="max-w-[15ch] text-[clamp(2.75rem,7vw,5rem)] font-semibold leading-[1.02] tracking-[-0.035em] sm:max-w-[18ch]">
             {{ t().titleStrong }} <span class="text-muted">{{ t().titleSoft }}</span>
           </h1>
 
@@ -61,5 +53,5 @@ export class Hero {
   readonly lang = input.required<Lang>();
   protected readonly t = computed(() => CONTENT[this.lang()].hero);
   protected readonly base = computed(() => (this.lang() === 'en' ? '/' : '/es'));
-  protected readonly stack = ['Angular', 'TypeScript', '.NET', 'Go', 'Ionic', 'PostgreSQL', 'Docker'];
+  protected readonly stack = ['Angular', 'TypeScript', '.NET', 'PHP', 'Laravel', 'Go', 'Ionic', 'PostgreSQL', 'Docker'];
 }

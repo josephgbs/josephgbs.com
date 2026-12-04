@@ -181,6 +181,28 @@
     color: var(--text);
     background: var(--surface);
   }
+  /* Round, high-contrast controls for the screenshot lightbox (always on a dark backdrop). */
+  .lightbox-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    background: rgb(255 255 255 / 0.12);
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition:
+      background-color 0.15s ease,
+      transform 0.15s ease;
+  }
+  .lightbox-btn:hover {
+    background: rgb(255 255 255 / 0.24);
+  }
+  .lightbox-btn:active {
+    transform: scale(0.95);
+  }
   .tag {
     display: inline-flex;
     align-items: center;

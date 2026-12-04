@@ -18,7 +18,6 @@ export interface ExpertiseArea {
 export interface Content {
   meta: { title: string; description: string; locale: string };
   nav: {
-    journey: string;
     work: string;
     projects: string;
     contact: string;
@@ -30,7 +29,6 @@ export interface Content {
     skip: string;
   };
   hero: {
-    status: string;
     intro: string;
     titleStrong: string;
     titleSoft: string;
@@ -39,7 +37,6 @@ export interface Content {
     secondary: string;
     stackLabel: string;
   };
-  journey: { eyebrow: string; title: string; body: string; steps: { title: string; body: string }[] };
   work: { eyebrow: string; title: string; body: string; areas: ExpertiseArea[] };
   projects: {
     eyebrow: string;
@@ -82,7 +79,6 @@ const en: Content = {
     locale: 'en_US',
   },
   nav: {
-    journey: 'Journey',
     work: 'What I do',
     projects: 'Projects',
     contact: 'Contact',
@@ -94,7 +90,6 @@ const en: Content = {
     skip: 'Skip to content',
   },
   hero: {
-    status: 'Available for remote work',
     intro: 'Joseph Garcia · Full-stack developer · Costa Rica',
     titleStrong: 'I build fast, well-architected',
     titleSoft: 'web and mobile apps.',
@@ -102,33 +97,6 @@ const en: Content = {
     primary: 'See my work',
     secondary: 'Get in touch',
     stackLabel: 'Daily stack',
-  },
-  journey: {
-    eyebrow: 'Journey',
-    title: 'It started as a passion.',
-    body: 'What began as curiosity about how games worked became a career building software that people rely on every day.',
-    steps: [
-      {
-        title: 'Game plugins',
-        body: 'My first real code: Java plugins for game servers. Players were my first users, and my first bug reports.',
-      },
-      {
-        title: 'Formal studies',
-        body: 'A technical diploma in software development, followed by a degree in Computer Engineering.',
-      },
-      {
-        title: 'Automating the boring stuff',
-        body: 'Scripts and workflows in Python, C#, Node.js and PowerShell that removed hours of repetitive work.',
-      },
-      {
-        title: 'Shipping real products',
-        body: 'Full-stack web and mobile apps in production, used by real customers on the web, Google Play and the App Store.',
-      },
-      {
-        title: 'Building my own',
-        body: 'Designing and shipping my own products end to end, like Lenspend.',
-      },
-    ],
   },
   work: {
     eyebrow: 'What I do',
@@ -267,7 +235,6 @@ const es: Content = {
     locale: 'es_CR',
   },
   nav: {
-    journey: 'Trayectoria',
     work: 'Qué hago',
     projects: 'Proyectos',
     contact: 'Contacto',
@@ -279,7 +246,6 @@ const es: Content = {
     skip: 'Saltar al contenido',
   },
   hero: {
-    status: 'Disponible para trabajo remoto',
     intro: 'Joseph Garcia · Desarrollador full-stack · Costa Rica',
     titleStrong: 'Construyo apps rápidas',
     titleSoft: 'con arquitectura sólida, para web y móvil.',
@@ -287,33 +253,6 @@ const es: Content = {
     primary: 'Ver mi trabajo',
     secondary: 'Contactarme',
     stackLabel: 'Stack diario',
-  },
-  journey: {
-    eyebrow: 'Trayectoria',
-    title: 'Empezó como una pasión.',
-    body: 'Lo que comenzó como curiosidad por cómo funcionaban los juegos se convirtió en una carrera creando software del que la gente depende cada día.',
-    steps: [
-      {
-        title: 'Plugins para juegos',
-        body: 'Mi primer código real: plugins en Java para servidores de juegos. Los jugadores fueron mis primeros usuarios, y mis primeros reportes de bugs.',
-      },
-      {
-        title: 'Estudios formales',
-        body: 'Un diploma técnico en desarrollo de software y luego la carrera de Ingeniería Informática.',
-      },
-      {
-        title: 'Automatizar lo aburrido',
-        body: 'Scripts y flujos en Python, C#, Node.js y PowerShell que eliminaron horas de trabajo repetitivo.',
-      },
-      {
-        title: 'Productos reales en producción',
-        body: 'Apps web y móviles full-stack usadas por clientes reales en la web, Google Play y App Store.',
-      },
-      {
-        title: 'Mis propios productos',
-        body: 'Diseño y lanzo mis propios productos de principio a fin, como Lenspend.',
-      },
-    ],
   },
   work: {
     eyebrow: 'Qué hago',

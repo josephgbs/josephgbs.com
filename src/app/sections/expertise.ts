@@ -10,7 +10,7 @@ import { CONTENT, Lang } from '../i18n/content';
     <section id="work" class="border-t border-line bg-band">
       <div class="container-page py-24 sm:py-32">
       <div appReveal>
-        <p class="eyebrow"><span class="text-accent">02</span> / {{ t().eyebrow }}</p>
+        <p class="eyebrow"><span class="text-accent">01</span> / {{ t().eyebrow }}</p>
         <h2 class="section-title mt-4">{{ t().title }}</h2>
         <p class="mt-5 max-w-[52ch] text-[17px] leading-relaxed text-muted">{{ t().body }}</p>
       </div>

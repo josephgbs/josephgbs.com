@@ -12,6 +12,17 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>
     // Apply the theme before first paint (no flash), and enable reveal animations only when motion is allowed.
+    // Language: on the root page, send the visitor to /es when they chose Spanish before, or (no choice yet)
+    // when the browser's preferred language is Spanish. Anything else, or no signal, stays in English.
+    // A direct link to /es or / with a #section is never redirected away from its language by detection alone.
+    (function () {
+      if (location.pathname !== '/') return;
+      var saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+      var prefersEs = saved ? saved === 'es' : /^es\b/i.test(langs[0] || '');
+      if (prefersEs) location.replace('/es' + location.search + location.hash);
+    })();
     (function () {
       var root = document.documentElement;
       var saved = null;
