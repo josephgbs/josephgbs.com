@@ -71,7 +71,7 @@ import { CONTENT, Lang } from '../i18n/content';
               [attr.aria-current]="i === cardIndex() ? 'true' : null"
               (click)="goToCard(i)"
             >
-              <span class="block h-1.5 rounded-full transition-all" [class]="i === cardIndex() ? 'w-6 bg-accent' : 'w-1.5 bg-muted/40'"></span>
+              <span class="block h-1.5 rounded-full transition-all" [class]="i === cardIndex() ? 'w-6 bg-accent' : 'w-1.5 bg-muted/50'"></span>
             </button>
           }
         </div>
@@ -89,10 +89,10 @@ import { CONTENT, Lang } from '../i18n/content';
               [attr.aria-selected]="i === selected()"
               [attr.aria-controls]="'panel-' + area.id"
               [tabIndex]="i === selected() ? 0 : -1"
-              class="group flex h-11 shrink-0 cursor-pointer items-center gap-3 rounded-lg px-3.5 text-left text-[15px] text-muted transition-colors hover:bg-surface/60 hover:text-ink aria-selected:cursor-default aria-selected:bg-surface aria-selected:text-ink aria-selected:shadow-sm aria-selected:ring-1 aria-selected:ring-line"
+              class="group flex h-11 shrink-0 cursor-pointer items-center gap-3 rounded-lg px-3.5 text-left text-[15px] text-muted transition-colors hover:bg-hover hover:text-ink aria-selected:cursor-default aria-selected:bg-active aria-selected:font-medium aria-selected:text-ink aria-selected:shadow-sm aria-selected:ring-1 aria-selected:ring-line-strong"
               (click)="selected.set(i)"
             >
-              <span class="size-1.5 rounded-full bg-line transition-colors group-aria-selected:bg-accent" aria-hidden="true"></span>
+              <span class="size-1.5 rounded-full bg-muted/40 transition-colors group-hover:bg-muted group-aria-selected:size-2 group-aria-selected:bg-accent" aria-hidden="true"></span>
               {{ area.name }}
             </button>
           }

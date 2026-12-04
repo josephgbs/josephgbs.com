@@ -216,7 +216,6 @@ const en: Content = {
       { name: 'Cloud & DevOps', items: ['AWS', 'Docker', 'Git', 'GitHub Actions', 'Cloudflare'] },
       { name: 'Testing', items: ['Playwright', 'Cypress', 'Selenium'] },
       { name: 'Tools', items: ['Figma', 'Power Automate'] },
-      { name: 'Spoken', items: ['English (C1)', 'Spanish (native)'] },
     ],
   },
   contact: {
@@ -372,7 +371,6 @@ const es: Content = {
       { name: 'Cloud y DevOps', items: ['AWS', 'Docker', 'Git', 'GitHub Actions', 'Cloudflare'] },
       { name: 'Testing', items: ['Playwright', 'Cypress', 'Selenium'] },
       { name: 'Herramientas', items: ['Figma', 'Power Automate'] },
-      { name: 'Idiomas', items: ['Inglés (C1)', 'Español (nativo)'] },
     ],
   },
   contact: {

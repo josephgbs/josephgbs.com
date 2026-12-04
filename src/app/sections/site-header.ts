@@ -41,7 +41,7 @@ import { CONTENT, HOME_PATH, Lang } from '../i18n/content';
                 [attr.lang]="l.code"
                 [attr.aria-current]="l.code === lang() ? 'page' : null"
                 (click)="rememberLang(l.code)"
-                class="inline-flex h-8 min-w-9 items-center justify-center rounded-md px-2 font-medium text-muted transition-colors hover:text-ink aria-[current=page]:bg-surface aria-[current=page]:text-ink aria-[current=page]:shadow-sm"
+                class="inline-flex h-8 min-w-9 items-center justify-center rounded-md px-2 font-medium text-muted transition-colors hover:bg-hover hover:text-ink aria-[current=page]:bg-active aria-[current=page]:text-ink aria-[current=page]:shadow-sm aria-[current=page]:ring-1 aria-[current=page]:ring-line-strong"
                 >{{ l.label }}</a
               >
             }
