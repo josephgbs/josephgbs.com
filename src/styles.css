@@ -160,6 +160,7 @@
       color 0.15s ease;
   }
   .btn-primary {
+    border: 1px solid var(--primary);
     background: var(--primary);
     color: var(--on-primary);
   }
@@ -167,7 +168,8 @@
     background: var(--primary-hover);
   }
   .btn-ghost {
-    border: 1px solid var(--border);
+    /* Strong border so its edge reads at the same size as the filled primary button. */
+    border: 1px solid var(--border-strong);
     color: var(--text);
     background: transparent;
   }
