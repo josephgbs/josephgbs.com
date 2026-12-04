@@ -51,6 +51,7 @@ export class SeoService {
       '@context': 'https://schema.org',
       '@type': 'Person',
       name: 'Joseph Garcia',
+      alternateName: ['Joseph Garcia Barrantes', 'josephgbs'],
       jobTitle: lang === 'es' ? 'Desarrollador Full-Stack' : 'Full-Stack Developer',
       url,
       address: { '@type': 'PostalAddress', addressCountry: 'CR' },

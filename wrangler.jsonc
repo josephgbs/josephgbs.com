@@ -6,8 +6,8 @@
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist/josephgbs/browser",
-    // /es → es/index.html; unknown paths fall back to the English home page.
-    "html_handling": "auto-trailing-slash",
+    // /es serves es/index.html (and /es/ redirects to /es, matching the canonical URLs); unknown paths fall back to the English home page.
+    "html_handling": "drop-trailing-slash",
     "not_found_handling": "single-page-application"
   }
 }
