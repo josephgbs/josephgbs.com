@@ -66,7 +66,7 @@ const STACK = {
   frontend: ['Angular', 'TypeScript', 'Nx', 'Angular CDK', 'React', 'Tailwind CSS', 'Bootstrap'],
   mobile: ['Ionic', 'Capacitor', 'Angular', 'TypeScript'],
   backend: ['.NET', 'C#', 'Go', 'Laravel', 'Node.js', 'Express', 'OpenAPI', 'PostgreSQL'],
-  fintech: ['Angular', '.NET', 'Jumio', 'Onfido', 'SQL'],
+  fintech: ['Angular', '.NET', 'Reactive forms', 'SQL'],
   automation: ['Python', 'C#', 'PowerShell', 'Power Automate', 'Playwright', 'Cypress', 'Selenium'],
   design: ['Figma', 'Tailwind CSS', 'Angular CDK'],
 };
@@ -108,8 +108,8 @@ const en: Content = {
         name: 'Frontend architecture',
         summary:
           'Angular applications built from scratch, with an architecture designed to grow: modular, predictable and easy for a team to work on.',
-        metric: '−24%',
-        metricLabel: 'page load time after performance work',
+        metric: 'Faster',
+        metricLabel: 'page loads after performance work',
         points: [
           'Nx monorepos, signals-based state and the facade pattern',
           'Migrations up to Angular 21 and porting features between codebases',
@@ -148,11 +148,11 @@ const en: Content = {
         id: 'fintech',
         name: 'Fintech & payments',
         summary: 'Features where correctness and trust matter most: money, identity and customer rewards.',
-        metric: '−95%',
-        metricLabel: 'manual identity reviews',
+        metric: 'Automated',
+        metricLabel: 'identity verification (KYC)',
         points: [
           'Payment gateway and processor integrations',
-          'Automated KYC checks (Jumio, Onfido) inside reactive forms',
+          'Automated identity verification (KYC) with third-party providers, built into reactive forms',
           'Rewards, bonus and marketing systems',
         ],
         tech: STACK.fintech,
@@ -161,8 +161,8 @@ const en: Content = {
         id: 'automation',
         name: 'Automation & quality',
         summary: 'Removing repetitive work and catching problems before users do.',
-        metric: '−80%',
-        metricLabel: 'repetitive manual work',
+        metric: 'Hours back',
+        metricLabel: 'by removing repetitive manual work',
         points: [
           'Workflows with Python, C#, PowerShell and Power Automate',
           'End-to-end testing with Playwright, Cypress and Selenium',
@@ -263,8 +263,8 @@ const es: Content = {
         name: 'Arquitectura frontend',
         summary:
           'Aplicaciones Angular desde cero, con una arquitectura pensada para crecer: modular, predecible y fácil de trabajar en equipo.',
-        metric: '−24%',
-        metricLabel: 'en tiempo de carga tras optimizar',
+        metric: 'Más rápido',
+        metricLabel: 'carga de páginas tras optimizar',
         points: [
           'Monorepos con Nx, estado con signals y patrón facade',
           'Migraciones hasta Angular 21 y portado de funcionalidades entre proyectos',
@@ -303,11 +303,11 @@ const es: Content = {
         id: 'fintech',
         name: 'Fintech y pagos',
         summary: 'Funcionalidades donde la precisión y la confianza importan: dinero, identidad y recompensas.',
-        metric: '−95%',
-        metricLabel: 'revisiones manuales de identidad',
+        metric: 'Automatizada',
+        metricLabel: 'verificación de identidad (KYC)',
         points: [
           'Integración de pasarelas y procesadores de pago',
-          'Verificación KYC automatizada (Jumio, Onfido) en formularios reactivos',
+          'Verificación de identidad (KYC) automatizada con proveedores externos, integrada en formularios reactivos',
           'Sistemas de recompensas, bonos y marketing',
         ],
         tech: STACK.fintech,
@@ -316,8 +316,8 @@ const es: Content = {
         id: 'automation',
         name: 'Automatización y calidad',
         summary: 'Eliminar trabajo repetitivo y detectar problemas antes que los usuarios.',
-        metric: '−80%',
-        metricLabel: 'de trabajo manual repetitivo',
+        metric: 'Horas ganadas',
+        metricLabel: 'al eliminar trabajo manual repetitivo',
         points: [
           'Flujos con Python, C#, PowerShell y Power Automate',
           'Pruebas end-to-end con Playwright, Cypress y Selenium',
